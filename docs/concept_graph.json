@@ -1,0 +1,96 @@
+{
+  "concepts": [
+    {
+      "name": "card_not_present",
+      "level": 0
+    },
+    {
+      "name": "amount_gt_500",
+      "level": 0
+    },
+    {
+      "name": "atm_withdrawal",
+      "level": 0
+    },
+    {
+      "name": "foreign_country",
+      "level": 0
+    },
+    {
+      "name": "micro_amount",
+      "level": 0
+    },
+    {
+      "name": "fenceable_mcc",
+      "level": 0
+    },
+    {
+      "name": "is_declined",
+      "level": 0
+    },
+    {
+      "name": "short_burst",
+      "level": 1
+    },
+    {
+      "name": "on_holiday",
+      "level": 1
+    },
+    {
+      "name": "unusual_country",
+      "level": 1
+    },
+    {
+      "name": "new_device",
+      "level": 1
+    },
+    {
+      "name": "card_testing",
+      "level": 2
+    },
+    {
+      "name": "foreign_cashout",
+      "level": 2
+    },
+    {
+      "name": "account_takeover",
+      "level": 2
+    },
+    {
+      "name": "first_party",
+      "level": 2
+    }
+  ],
+  "typology_defining": {
+    "card_testing": [
+      "short_burst",
+      "micro_amount",
+      "card_not_present"
+    ],
+    "foreign_cashout": [
+      "foreign_country",
+      "amount_gt_500",
+      "unusual_country",
+      "fenceable_mcc"
+    ],
+    "account_takeover": [
+      "new_device",
+      "amount_gt_500",
+      "unusual_country"
+    ],
+    "first_party": []
+  },
+  "numeric_cols": [
+    "amount",
+    "dt"
+  ],
+  "categorical_cols": [
+    "channel",
+    "mcc",
+    "country",
+    "device",
+    "declined"
+  ],
+  "seq_len": 16,
+  "n_sequences": 6000
+}
