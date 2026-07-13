@@ -46,12 +46,23 @@ export directory.
   (rendered by conceptlab) — per-typology attribution hit-rate and the "global attribution is
   ill-posed for heterogeneous fraud" finding.
 
-## What's in v1
+## What's in v2
 
-Typologies: `card_testing`, `foreign_cashout`, `account_takeover`, `first_party`.
-Concepts across three levels (row identity → behavioral/window → typology), with
-`resimulate()` counterfactual support built on counter-based replayable RNG.
+**28 concepts** across three levels (L0 row-identity, L1 behavioral/window, L2
+entity/latent), including the **verification signals** that are the strongest
+real-world fraud features — CVV, address verification, 3-D Secure, PIN, decline
+reason codes. Every concept is generated inside a **target correlation band**
+(`CORR_BANDS` in `generate.py`) with a legitimate "innocent twin" pathway; the
+validation report shows spec-vs-realized (28/28 in band on the default config).
 
-See `plan.md` for the full design, including the parts deferred past v1 (per-customer
-point processes at scale, merchant embeddings / CPP cohorts, chargeback-delay label
-maturity, and the remaining typologies).
+**Seven typologies:** `card_testing`, `enumeration_attack` (BIN attack),
+`stolen_card_cnp`, `account_takeover`, `counterfeit_pos`, `lost_stolen_pos`,
+`first_party` (the Bayes floor). Each carries a defining concept set = the
+per-event attribution ground truth.
+
+Counter-based replayable RNG underpins the `resimulate()` counterfactual API.
+
+See `plan.md` and conceptlab's `plan_domain_concepts.md` for the full ~86-concept
+taxonomy and the parts deferred past this phase-1 slice (continuous timelines at
+50M-event scale, high-cardinality merchant embeddings / CPP cohorts, chargeback-
+delay label maturity, and the remaining typologies).

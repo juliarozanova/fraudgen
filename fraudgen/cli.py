@@ -14,10 +14,10 @@ from .validate import validate
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Generate a synthetic fraud dataset.")
     ap.add_argument("--out", default="data/default", help="output directory")
-    ap.add_argument("--n", type=int, default=6000, help="number of sequences")
-    ap.add_argument("--seq-len", type=int, default=16)
+    ap.add_argument("--n", type=int, default=8000, help="number of sequences")
+    ap.add_argument("--seq-len", type=int, default=24)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--fraud-rate", type=float, default=0.18)
+    ap.add_argument("--fraud-rate", type=float, default=0.16)
     ap.add_argument("--no-export", action="store_true", help="skip parquet export")
     args = ap.parse_args(argv)
 

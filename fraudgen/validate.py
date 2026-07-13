@@ -14,14 +14,15 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, roc_auc_score
 
-from .generate import CONCEPT_NAMES, FraudData
+from .generate import CONCEPT_NAMES, CORR_BANDS, FraudData
 
 
 def _decision_features(d: FraudData) -> np.ndarray:
     """Raw decision-event features (no concepts) — the model-input surface."""
     dp = -1
-    feats = [d.numeric["amount"][:, dp], d.numeric["dt"][:, dp]]
-    for c in ("channel", "mcc", "country", "device", "declined"):
+    feats = [d.numeric["amount"][:, dp], d.numeric["dt"][:, dp], d.numeric["hour"][:, dp]]
+    for c in ("channel", "entry", "mcc", "country", "device", "ip",
+              "cvv", "avs", "tds", "pin", "decline"):
         feats.append(d.categorical[c][:, dp].astype(float))
     feats.append((d.categorical["country"][:, dp] != d.home_country).astype(float))
     return np.stack(feats, axis=1)
@@ -32,8 +33,11 @@ def _window_aggregates(d: FraudData) -> np.ndarray:
     amt, dt = d.numeric["amount"], d.numeric["dt"]
     base = _decision_features(d)
     agg = [amt.mean(1), amt.max(1), (dt < 0.25).sum(1).astype(float),
-           d.categorical["declined"].sum(1).astype(float),
-           np.array([len(set(row)) for row in d.categorical["country"]], float)]
+           (dt < 0.05).sum(1).astype(float),
+           (d.categorical["cvv"] == 2).sum(1).astype(float),
+           (d.categorical["decline"] != 0).sum(1).astype(float),
+           np.array([len(set(row)) for row in d.categorical["country"]], float),
+           np.array([len(set(row)) for row in d.categorical["device"]], float)]
     return np.concatenate([base, np.stack(agg, 1)], axis=1)
 
 
@@ -45,16 +49,28 @@ def validate(d: FraudData, seed: int = 0) -> dict:
     perm = rng.permutation(n)
     tr, te = perm[:cut], perm[cut:]
 
-    # per-concept correlation with fraud (decorrelation audit)
-    concept_corr = {}
+    # per-concept correlation with fraud (decorrelation audit) + band check + lift
+    base = float(y.mean())
+    concept_corr, concept_band = {}, {}
     for k, name in enumerate(CONCEPT_NAMES):
         c = d.concepts[:, k]
-        concept_corr[name] = float(np.corrcoef(c, y)[0, 1]) if c.std() > 0 else 0.0
+        corr = float(np.corrcoef(c, y)[0, 1]) if c.std() > 0 else 0.0
+        concept_corr[name] = corr
+        lo, hi = CORR_BANDS.get(name, (0.0, 1.0))
+        prec = float(y[c == 1].mean()) if (c == 1).sum() else 0.0
+        concept_band[name] = {
+            "corr": corr, "abs_corr": abs(corr), "lo": lo, "hi": hi,
+            "in_band": bool(lo - 0.03 <= abs(corr) <= hi + 0.05),
+            "prevalence": float((c == 1).mean()), "precision": prec,
+            "lift": float(prec / base) if base > 0 else 0.0,
+        }
+    n_in_band = sum(v["in_band"] for v in concept_band.values())
 
     # single-feature leakage: best AUC of any raw decision feature
     X = _decision_features(d)
     leak = {}
-    fnames = ["amount", "dt", "channel", "mcc", "country", "device", "declined", "foreign"]
+    fnames = ["amount", "dt", "hour", "channel", "entry", "mcc", "country", "device",
+              "ip", "cvv", "avs", "tds", "pin", "decline", "foreign"]
     for j, fn in enumerate(fnames):
         try:
             a = roc_auc_score(y, X[:, j])
@@ -86,6 +102,8 @@ def validate(d: FraudData, seed: int = 0) -> dict:
         "n": n, "fraud_rate": float(y.mean()),
         "typology_counts": {str(k): int((d.typology == k).sum()) for k in np.unique(d.typology)},
         "concept_corr": concept_corr,
+        "concept_band": concept_band, "n_in_band": int(n_in_band),
+        "n_concepts": len(CONCEPT_NAMES),
         "leakage": leak, "max_leakage": float(max(leak.values())),
         "baselines": {"logistic_decision": {"auc": lr_auc, "ap": lr_ap},
                       "gbm_window": {"auc": gbm_auc, "ap": gbm_ap}},

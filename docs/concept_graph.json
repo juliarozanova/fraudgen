@@ -5,7 +5,7 @@
       "level": 0
     },
     {
-      "name": "amount_gt_500",
+      "name": "magstripe_fallback",
       "level": 0
     },
     {
@@ -13,11 +13,15 @@
       "level": 0
     },
     {
-      "name": "foreign_country",
+      "name": "micro_amount",
       "level": 0
     },
     {
-      "name": "micro_amount",
+      "name": "round_amount",
+      "level": 0
+    },
+    {
+      "name": "amount_gt_500",
       "level": 0
     },
     {
@@ -25,7 +29,43 @@
       "level": 0
     },
     {
+      "name": "gift_card_mcc",
+      "level": 0
+    },
+    {
+      "name": "crypto_mcc",
+      "level": 0
+    },
+    {
+      "name": "foreign_country",
+      "level": 0
+    },
+    {
+      "name": "night_local",
+      "level": 0
+    },
+    {
       "name": "is_declined",
+      "level": 0
+    },
+    {
+      "name": "do_not_honor",
+      "level": 0
+    },
+    {
+      "name": "cvv_failure",
+      "level": 0
+    },
+    {
+      "name": "avs_mismatch",
+      "level": 0
+    },
+    {
+      "name": "three_ds_failed",
+      "level": 0
+    },
+    {
+      "name": "pin_verified",
       "level": 0
     },
     {
@@ -33,11 +73,11 @@
       "level": 1
     },
     {
-      "name": "on_holiday",
+      "name": "rapid_fire",
       "level": 1
     },
     {
-      "name": "unusual_country",
+      "name": "new_country",
       "level": 1
     },
     {
@@ -45,52 +85,89 @@
       "level": 1
     },
     {
-      "name": "card_testing",
+      "name": "new_ip_subnet",
+      "level": 1
+    },
+    {
+      "name": "velocity_spike",
+      "level": 1
+    },
+    {
+      "name": "impossible_travel",
+      "level": 1
+    },
+    {
+      "name": "unusual_country",
       "level": 2
     },
     {
-      "name": "foreign_cashout",
+      "name": "on_holiday",
       "level": 2
     },
     {
-      "name": "account_takeover",
+      "name": "account_young",
       "level": 2
     },
     {
-      "name": "first_party",
+      "name": "amount_z_extreme",
       "level": 2
     }
   ],
   "typology_defining": {
     "card_testing": [
-      "short_burst",
+      "rapid_fire",
       "micro_amount",
+      "card_not_present",
+      "cvv_failure"
+    ],
+    "enumeration_attack": [
+      "rapid_fire",
+      "micro_amount",
+      "cvv_failure",
       "card_not_present"
     ],
-    "foreign_cashout": [
-      "foreign_country",
+    "stolen_card_cnp": [
+      "card_not_present",
       "amount_gt_500",
       "unusual_country",
       "fenceable_mcc"
     ],
     "account_takeover": [
       "new_device",
-      "amount_gt_500",
-      "unusual_country"
+      "new_ip_subnet",
+      "unusual_country",
+      "amount_gt_500"
+    ],
+    "counterfeit_pos": [
+      "magstripe_fallback",
+      "impossible_travel",
+      "foreign_country"
+    ],
+    "lost_stolen_pos": [
+      "atm_withdrawal",
+      "velocity_spike",
+      "amount_gt_500"
     ],
     "first_party": []
   },
   "numeric_cols": [
     "amount",
-    "dt"
+    "dt",
+    "hour"
   ],
   "categorical_cols": [
     "channel",
+    "entry",
     "mcc",
     "country",
     "device",
-    "declined"
+    "ip",
+    "cvv",
+    "avs",
+    "tds",
+    "pin",
+    "decline"
   ],
-  "seq_len": 16,
-  "n_sequences": 6000
+  "seq_len": 24,
+  "n_sequences": 8000
 }

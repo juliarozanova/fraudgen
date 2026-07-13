@@ -31,15 +31,22 @@ def test_first_party_is_behaviorally_normal():
 
 
 def test_decorrelated_controls_are_weakly_correlated():
-    d = _data(n=5000)
+    d = _data(n=6000)
     y = d.y
     corr = {n: abs(np.corrcoef(d.concepts[:, k], y)[0, 1])
             for k, n in enumerate(CONCEPT_NAMES)}
-    # on_holiday and short_burst occur in legit windows too -> weak correlation
+    # null/control concepts occur in legit windows too -> weak correlation
     assert corr["on_holiday"] < 0.2, corr["on_holiday"]
-    assert corr["short_burst"] < 0.35, corr["short_burst"]
-    # a genuine fraud signal correlates strongly
-    assert corr["unusual_country"] > 0.4
+    assert corr["night_local"] < 0.2, corr["night_local"]
+    assert corr["round_amount"] < 0.15, corr["round_amount"]
+    # a genuine verification signal correlates strongly
+    assert corr["cvv_failure"] > 0.3
+
+
+def test_most_concepts_land_in_band():
+    from fraudgen.validate import validate
+    v = validate(_data(n=6000))
+    assert v["n_in_band"] >= 0.85 * v["n_concepts"], (v["n_in_band"], v["n_concepts"])
 
 
 def test_no_single_feature_leakage():

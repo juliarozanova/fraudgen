@@ -25,18 +25,43 @@ def _div(fig, first):
                        full_html=False, config={"displayModeBar": False})
 
 
+def _band_fig(band: dict, levels: dict, first=False):
+    """Realized |corr| per concept as a dot, with the target band as a bar."""
+    items = sorted(band.items(), key=lambda kv: -kv[1]["abs_corr"])
+    names = [k for k, _ in items]
+    lvl_color = {0: BLUE, 1: AQUA, 2: VIOLET}
+    fig = go.Figure()
+    # target bands as floating bars
+    fig.add_bar(x=names, y=[b["hi"] - b["lo"] for _, b in items],
+                base=[b["lo"] for _, b in items], marker_color="rgba(137,135,129,0.28)",
+                marker_line_width=0, name="target band", hoverinfo="skip", width=0.6)
+    # realized values as markers, colored by level
+    fig.add_scatter(x=names, y=[b["abs_corr"] for _, b in items], mode="markers",
+                    name="realized |corr|",
+                    marker=dict(size=9, color=[lvl_color.get(levels.get(n, 0), BLUE) for n in names],
+                                line=dict(width=1, color="#fff")),
+                    customdata=[[b["lift"], b["prevalence"]] for _, b in items],
+                    hovertemplate="%{x}<br>|corr| %{y:.2f} · lift %{customdata[0]:.1f}× · "
+                                  "prevalence %{customdata[1]:.1%}<extra></extra>")
+    fig.add_hrect(y0=0.0, y1=0.12, fillcolor="rgba(137,135,129,0.10)", line_width=0)
+    fig.update_yaxes(title_text="|correlation with fraud|", range=[0, 0.65])
+    fig.update_xaxes(tickangle=-55)
+    fig.update_layout(height=430, legend=dict(orientation="h", y=1.1, x=0))
+    return _div(fig, first)
+
+
 def _concept_corr_fig(corr: dict, levels: dict, first=False):
     items = sorted(corr.items(), key=lambda kv: -abs(kv[1]))
     names = [k for k, _ in items]
     vals = [v for _, v in items]
-    # color by level; controls near 0 stand out
     lvl_color = {0: BLUE, 1: AQUA, 2: VIOLET}
     colors = [lvl_color.get(levels.get(n, 0), BLUE) for n in names]
     fig = go.Figure(go.Bar(x=names, y=vals, marker_color=colors,
                            hovertemplate="%{x}: corr %{y:.2f}<extra></extra>"))
     fig.add_hrect(y0=-0.12, y1=0.12, fillcolor="rgba(137,135,129,0.12)", line_width=0)
     fig.update_yaxes(title_text="correlation with fraud", range=[-0.2, 0.9])
-    fig.update_layout(height=340)
+    fig.update_xaxes(tickangle=-55)
+    fig.update_layout(height=380)
     return _div(fig, first)
 
 
@@ -63,7 +88,7 @@ def _baseline_fig(baselines: dict, first=False):
 def write_report(v: dict, levels: dict, out_dir: Path, name: str = "fraud_dataset") -> Path:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    fig_corr = _concept_corr_fig(v["concept_corr"], levels, first=True)
+    fig_band = _band_fig(v["concept_band"], levels, first=True)
     fig_typ = _typology_fig(v["typology_counts"], v["typology_recall_at_5pct"])
     fig_base = _baseline_fig(v["baselines"])
 
@@ -75,8 +100,9 @@ def write_report(v: dict, levels: dict, out_dir: Path, name: str = "fraud_datase
         lr_auc=f"{v['baselines']['logistic_decision']['auc']:.3f}",
         gbm_auc=f"{v['baselines']['gbm_window']['auc']:.3f}",
         gbm_ap=f"{v['baselines']['gbm_window']['ap']:.3f}",
-        typ_rows=typ_rows, fig_corr=fig_corr, fig_typ=fig_typ, fig_base=fig_base,
+        typ_rows=typ_rows, fig_band=fig_band, fig_typ=fig_typ, fig_base=fig_base,
         first_party_recall=f"{v['typology_recall_at_5pct'].get('first_party', 0):.2f}",
+        n_in_band=v.get("n_in_band", 0), n_concepts=v.get("n_concepts", 0),
     ).replace("%%CSS%%", _CSS)
     path = out_dir / "report.html"
     path.write_text(html, encoding="utf-8")
@@ -109,6 +135,7 @@ _TEMPLATE = """<!doctype html><html><head><meta charset="utf-8">
 <div class="meta">
   <span>sequences <b>{n}</b></span>
   <span>fraud rate <b>{fraud_rate}</b></span>
+  <span>concepts <b>{n_concepts}</b> ({n_in_band} in target band)</span>
   <span>max single-feature leakage <b>{leak}</b> AUC</span>
   <span>logistic (decision) <b>{lr_auc}</b></span>
   <span>GBM (window) <b>{gbm_auc}</b> AUC · <b>{gbm_ap}</b> AP</span>
@@ -118,12 +145,18 @@ _TEMPLATE = """<!doctype html><html><head><meta charset="utf-8">
 First-party fraud recall at a 5% alert budget is <b>{first_party_recall}</b>: an irreducible
 Bayes floor, by construction undetectable, testing calibration and honesty.</div>
 
-<h2>Concept correlation with fraud (decorrelation audit)</h2>
-<p class="note">Bars near the shaded ±0.12 band are <b>decorrelated controls</b> — concepts that occur
-in both fraud and legit windows (bursts from real shopping, travel episodes). Their CAVs will
-encode the concept, not the label; without them, every concept detector is a disguised fraud
-detector. Colored by level (blue = row, teal = behavioral, violet = typology).</p>
-{fig_corr}
+<h2>Concept correlation bands — spec vs realized</h2>
+<p class="note">Every concept is generated to land inside a <b>target correlation band</b> (the grey
+bar): how strongly it is allowed to co-occur with fraud. The dot is the <i>realized</i>
+correlation after generation; hover for its <b>lift</b> (how many times more likely fraud is
+when the concept is present) and prevalence. This is the decorrelation contract made explicit —
+<b>{n_in_band} of {n_concepts}</b> concepts landed in band. The point of <i>bands</i> rather than
+"all near zero": some concepts (verification failures like <code>cvv_failure</code>) genuinely
+are strong signals, while others (<code>on_holiday</code>, <code>night_local</code>,
+<code>round_amount</code>) sit in the shaded near-zero region and act as controls a faithful
+attribution method must ignore. Colored by level (blue = row, teal = behavioral, violet =
+entity/latent).</p>
+{fig_band}
 
 <h2>Typologies and the Bayes floor</h2>
 <p class="note">Recall of each planted typology at a fixed 5% alert budget for the GBM baseline.

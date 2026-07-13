@@ -24,8 +24,9 @@ import pandas as pd
 
 from .generate import CONCEPT_LEVELS, CONCEPT_NAMES, TYPOLOGY_DEFINING, FraudData
 
-NUMERIC_COLS = ["amount", "dt"]
-CATEGORICAL_COLS = ["channel", "mcc", "country", "device", "declined"]
+NUMERIC_COLS = ["amount", "dt", "hour"]
+CATEGORICAL_COLS = ["channel", "entry", "mcc", "country", "device", "ip",
+                    "cvv", "avs", "tds", "pin", "decline"]
 
 
 def export(data: FraudData, out: str | Path) -> Path:
