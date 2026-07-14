@@ -150,6 +150,253 @@
     ],
     "first_party": []
   },
+  "concept_input_deps": {
+    "card_not_present": [
+      [
+        "channel",
+        "decision"
+      ]
+    ],
+    "magstripe_fallback": [
+      [
+        "entry",
+        "decision"
+      ]
+    ],
+    "atm_withdrawal": [
+      [
+        "channel",
+        "decision"
+      ]
+    ],
+    "micro_amount": [
+      [
+        "amount",
+        "decision"
+      ]
+    ],
+    "round_amount": [
+      [
+        "amount",
+        "decision"
+      ]
+    ],
+    "amount_gt_500": [
+      [
+        "amount",
+        "decision"
+      ]
+    ],
+    "fenceable_mcc": [
+      [
+        "mcc",
+        "decision"
+      ]
+    ],
+    "gift_card_mcc": [
+      [
+        "mcc",
+        "decision"
+      ]
+    ],
+    "crypto_mcc": [
+      [
+        "mcc",
+        "decision"
+      ]
+    ],
+    "foreign_country": [
+      [
+        "country",
+        "decision"
+      ]
+    ],
+    "night_local": [
+      [
+        "hour",
+        "decision"
+      ]
+    ],
+    "is_declined": [
+      [
+        "decline",
+        "decision"
+      ]
+    ],
+    "do_not_honor": [
+      [
+        "decline",
+        "decision"
+      ]
+    ],
+    "cvv_failure": [
+      [
+        "cvv",
+        "decision"
+      ]
+    ],
+    "avs_mismatch": [
+      [
+        "avs",
+        "decision"
+      ]
+    ],
+    "three_ds_failed": [
+      [
+        "tds",
+        "decision"
+      ]
+    ],
+    "pin_verified": [
+      [
+        "pin",
+        "decision"
+      ],
+      [
+        "channel",
+        "decision"
+      ],
+      [
+        "entry",
+        "decision"
+      ]
+    ],
+    "short_burst": [
+      [
+        "dt",
+        "window:6"
+      ]
+    ],
+    "rapid_fire": [
+      [
+        "dt",
+        "window:4"
+      ]
+    ],
+    "new_country": [
+      [
+        "country",
+        "decision"
+      ],
+      [
+        "country",
+        "history"
+      ]
+    ],
+    "new_device": [
+      [
+        "device",
+        "decision"
+      ],
+      [
+        "device",
+        "history"
+      ]
+    ],
+    "new_ip_subnet": [
+      [
+        "ip",
+        "decision"
+      ],
+      [
+        "ip",
+        "history"
+      ]
+    ],
+    "velocity_spike": [
+      [
+        "dt",
+        "window:3"
+      ]
+    ],
+    "impossible_travel": [
+      [
+        "country",
+        "window:2"
+      ],
+      [
+        "dt",
+        "decision"
+      ],
+      [
+        "channel",
+        "decision"
+      ]
+    ],
+    "unusual_country": [
+      [
+        "country",
+        "decision"
+      ]
+    ],
+    "on_holiday": [
+      [
+        "country",
+        "window:4"
+      ]
+    ],
+    "account_young": [],
+    "amount_z_extreme": [
+      [
+        "amount",
+        "decision"
+      ],
+      [
+        "amount",
+        "history"
+      ]
+    ]
+  },
+  "codebooks": {
+    "channel": {
+      "0": "POS",
+      "1": "CNP",
+      "2": "ATM"
+    },
+    "entry": {
+      "0": "chip",
+      "1": "contactless",
+      "2": "magstripe",
+      "3": "cnp"
+    },
+    "mcc": {
+      "0": "grocery",
+      "1": "fuel",
+      "2": "restaurant",
+      "3": "electronics",
+      "4": "giftcard",
+      "5": "crypto",
+      "6": "gambling",
+      "7": "travel",
+      "8": "misc"
+    },
+    "cvv": {
+      "0": "na",
+      "1": "pass",
+      "2": "fail"
+    },
+    "avs": {
+      "0": "na",
+      "1": "pass",
+      "2": "fail"
+    },
+    "tds": {
+      "0": "na",
+      "1": "frictionless",
+      "2": "pass",
+      "3": "fail"
+    },
+    "decline": {
+      "0": "none",
+      "1": "nsf",
+      "2": "dnh",
+      "3": "other"
+    },
+    "pin": {
+      "0": "no",
+      "1": "yes"
+    }
+  },
   "numeric_cols": [
     "amount",
     "dt",

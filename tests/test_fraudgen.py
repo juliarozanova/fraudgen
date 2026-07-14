@@ -43,6 +43,18 @@ def test_decorrelated_controls_are_weakly_correlated():
     assert corr["cvv_failure"] > 0.3
 
 
+def test_every_concept_has_input_deps():
+    from fraudgen.generate import CONCEPT_INPUT_DEPS
+    from fraudgen.export import NUMERIC_COLS, CATEGORICAL_COLS
+    fields = set(NUMERIC_COLS) | set(CATEGORICAL_COLS)
+    for n in CONCEPT_NAMES:
+        assert n in CONCEPT_INPUT_DEPS, n
+        for f, scope in CONCEPT_INPUT_DEPS[n]:
+            assert f in fields, (n, f)
+            assert scope == "decision" or scope == "history" or scope == "all" \
+                or scope.startswith("window:"), (n, scope)
+
+
 def test_most_concepts_land_in_band():
     from fraudgen.validate import validate
     v = validate(_data(n=6000))

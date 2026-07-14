@@ -74,6 +74,43 @@ CORR_BANDS = {
 # capped by its low prevalence, so the band is modest even though its precision
 # (P(fraud | concept)) is very high — validation reports both.
 
+# Declarative concept -> input-cell dependencies: which (field, scope) cells the
+# concept's definition of record actually reads. Scopes: "decision" (last event),
+# "window:k" (trailing k events incl. decision), "history" (all events before the
+# decision), "all". This is the ground truth for input-level heatmaps: a faithful
+# input->concept attribution should concentrate on exactly these cells.
+CONCEPT_INPUT_DEPS = {
+    "card_not_present": [("channel", "decision")],
+    "magstripe_fallback": [("entry", "decision")],
+    "atm_withdrawal": [("channel", "decision")],
+    "micro_amount": [("amount", "decision")],
+    "round_amount": [("amount", "decision")],
+    "amount_gt_500": [("amount", "decision")],
+    "fenceable_mcc": [("mcc", "decision")],
+    "gift_card_mcc": [("mcc", "decision")],
+    "crypto_mcc": [("mcc", "decision")],
+    "foreign_country": [("country", "decision")],
+    "night_local": [("hour", "decision")],
+    "is_declined": [("decline", "decision")],
+    "do_not_honor": [("decline", "decision")],
+    "cvv_failure": [("cvv", "decision")],
+    "avs_mismatch": [("avs", "decision")],
+    "three_ds_failed": [("tds", "decision")],
+    "pin_verified": [("pin", "decision"), ("channel", "decision"), ("entry", "decision")],
+    "short_burst": [("dt", "window:6")],
+    "rapid_fire": [("dt", "window:4")],
+    "new_country": [("country", "decision"), ("country", "history")],
+    "new_device": [("device", "decision"), ("device", "history")],
+    "new_ip_subnet": [("ip", "decision"), ("ip", "history")],
+    "velocity_spike": [("dt", "window:3")],
+    "impossible_travel": [("country", "window:2"), ("dt", "decision"), ("channel", "decision")],
+    "unusual_country": [("country", "decision")],
+    # on_holiday is a latent; its observable footprint is the foreign-country run
+    "on_holiday": [("country", "window:4")],
+    "account_young": [],                     # pure entity metadata, no cell reads
+    "amount_z_extreme": [("amount", "decision"), ("amount", "history")],
+}
+
 TYPOLOGY_DEFINING = {
     "card_testing": ["rapid_fire", "micro_amount", "card_not_present", "cvv_failure"],
     "enumeration_attack": ["rapid_fire", "micro_amount", "cvv_failure", "card_not_present"],

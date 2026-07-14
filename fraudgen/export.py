@@ -22,7 +22,20 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .generate import CONCEPT_LEVELS, CONCEPT_NAMES, TYPOLOGY_DEFINING, FraudData
+from .generate import (AVS, CHANNELS, CONCEPT_INPUT_DEPS, CONCEPT_LEVELS,
+                       CONCEPT_NAMES, CVV, DECLINE, ENTRY, MCC, TDS,
+                       TYPOLOGY_DEFINING, FraudData)
+
+
+def _invert(d):
+    return {str(v): k for k, v in d.items()}
+
+
+CODEBOOKS = {
+    "channel": _invert(CHANNELS), "entry": _invert(ENTRY), "mcc": _invert(MCC),
+    "cvv": _invert(CVV), "avs": _invert(AVS), "tds": _invert(TDS),
+    "decline": _invert(DECLINE), "pin": {"0": "no", "1": "yes"},
+}
 
 NUMERIC_COLS = ["amount", "dt", "hour"]
 CATEGORICAL_COLS = ["channel", "entry", "mcc", "country", "device", "ip",
@@ -68,6 +81,9 @@ def export(data: FraudData, out: str | Path) -> Path:
     graph = {
         "concepts": [{"name": n, "level": CONCEPT_LEVELS[n]} for n in CONCEPT_NAMES],
         "typology_defining": TYPOLOGY_DEFINING,
+        "concept_input_deps": {n: [list(d) for d in deps]
+                               for n, deps in CONCEPT_INPUT_DEPS.items()},
+        "codebooks": CODEBOOKS,
         "numeric_cols": NUMERIC_COLS,
         "categorical_cols": CATEGORICAL_COLS,
         "seq_len": T, "n_sequences": N,
