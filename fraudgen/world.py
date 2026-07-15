@@ -150,7 +150,8 @@ def build_customers(seed: int, n_customers: int, merchants: Merchants, days: flo
         customers.append(Customer(
             cid=cid, archetype=a, home=home, known_countries=tuple(sorted(known)),
             signup_day=signup, habit_merchants=habit, subscriptions=subs,
-            payday=int(rng.integers(1, 29)), n_devices=1 + int(rng.random() < 0.3)))
+            payday=int(rng.integers(1, 29)),
+            n_devices=1 + int(rng.random() < 0.45) + int(rng.random() < 0.2)))
     return customers
 
 

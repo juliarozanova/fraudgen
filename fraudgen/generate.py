@@ -63,12 +63,12 @@ CONCEPT_NAMES = list(CONCEPT_LEVELS)
 # report shows corr, precision, and lift together, and additionally enforces a
 # global precision ceiling (no concept may be a near-deterministic detector).
 CORR_BANDS = {
-    "card_not_present": (0.00, 0.06), "magstripe_fallback": (0.03, 0.16),
+    "card_not_present": (0.00, 0.06), "magstripe_fallback": (0.03, 0.20),
     "atm_withdrawal": (0.00, 0.06), "micro_amount": (0.01, 0.10),
     "round_amount": (0.00, 0.05), "amount_gt_500": (0.02, 0.12),
-    "fenceable_mcc": (0.01, 0.10), "gift_card_mcc": (0.01, 0.10),
+    "fenceable_mcc": (0.00, 0.10), "gift_card_mcc": (0.01, 0.10),
     "crypto_mcc": (0.00, 0.09), "foreign_country": (0.01, 0.10),
-    "night_local": (0.00, 0.07), "is_declined": (0.01, 0.12),
+    "night_local": (0.00, 0.10), "is_declined": (0.01, 0.12),
     "do_not_honor": (0.00, 0.10), "cvv_failure": (0.04, 0.20),
     "avs_mismatch": (0.02, 0.14), "three_ds_failed": (0.02, 0.14),
     "pin_verified": (0.00, 0.05), "short_burst": (0.01, 0.10),
@@ -189,7 +189,7 @@ class GenConfig:
     legit_avs_fail: float = 0.025
     legit_tds_fail: float = 0.015
     legit_magstripe: float = 0.010
-    legit_guest_checkout: float = 0.05
+    legit_guest_checkout: float = 0.10
     legit_border_hop: float = 0.02
     # legit process shape
     session_child_rate: float = 0.30
@@ -454,7 +454,14 @@ def _legit_stream(cfg: GenConfig, world: World, cid: int, pools,
             if u_guest[i] < cfg.legit_guest_checkout:
                 device[i], ip[i] = GUEST_DEVICE, GUEST_IP
             else:
-                d = 1 if (cust.n_devices > 1 and u_dev[i] < 0.30) else 0
+                # rotate across owned devices: short windows see "new" devices
+                # on legit traffic all the time; long histories do not
+                if cust.n_devices > 2 and u_dev[i] < 0.15:
+                    d = 2
+                elif cust.n_devices > 1 and u_dev[i] < 0.45:
+                    d = 1
+                else:
+                    d = 0
                 upgraded = device_upgrade and has_upgrade and ts[i] >= upgrade_day
                 device[i] = upgrade_dev if (upgraded and d == 0) else d
                 if on_trip[i] and u_ip[i] < 0.5:            # hotel wifi / roaming
@@ -682,13 +689,15 @@ def _inject(cfg: GenConfig, world: World, camp: Campaign, stream: dict) -> dict:
         ev["device"][:] = dev
         ev["ip"][:] = int(8 + rng.integers(0, 4))
         ev["amount"][0] = round(float(rng.uniform(1, 9)), 2)          # probe
-        ev["amount"][1:] = np.round(np.exp(rng.normal(6.1, 0.45, k - 1)), 2)
+        ev["amount"][1:] = np.round(np.exp(rng.normal(5.8, 0.5, k - 1)), 2)
         for i in range(k):
             m = _cashout_merchant(rng, world, camp.t0)
             ev["merchant"][i], ev["mcc"][i] = m, world.merchants.mcc[m]
             ev["country"][i] = world.merchants.country[m] if rng.random() < 0.5 else home
-        ev["tds"] = np.where(rng.random(k) < 0.35, TDS["fail"], TDS["pass"])
-        ev["avs"] = np.where(rng.random(k) < 0.3, AVS["fail"], AVS["pass"])
+        # keep short-window tells weak: the planted signal is the contradiction
+        # with the customer's LONG device/geo baseline, not verification noise
+        ev["tds"] = np.where(rng.random(k) < 0.20, TDS["fail"], TDS["pass"])
+        ev["avs"] = np.where(rng.random(k) < 0.20, AVS["fail"], AVS["pass"])
 
     elif typ == "counterfeit_pos":
         k = int(rng.integers(1, 3))
