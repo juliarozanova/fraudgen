@@ -73,7 +73,7 @@ CORR_BANDS = {
     "avs_mismatch": (0.02, 0.14), "three_ds_failed": (0.02, 0.14),
     "pin_verified": (0.00, 0.05), "short_burst": (0.01, 0.10),
     "rapid_fire": (0.05, 0.25), "new_country": (0.01, 0.12),
-    "new_device": (0.02, 0.18), "new_ip": (0.02, 0.18),
+    "new_device": (0.02, 0.18), "new_ip": (0.01, 0.18),
     "velocity_spike": (0.02, 0.15), "impossible_travel": (0.03, 0.18),
     "new_merchant": (0.01, 0.10), "spend_ramp": (0.01, 0.12),
     "unusual_country": (0.02, 0.14), "on_holiday": (0.00, 0.05),
