@@ -62,7 +62,7 @@ def run_transformer(d, lookbacks=(8, 32), epochs=3, seed: int = 0,
     try:
         import torch
         import torch.nn as nn
-    except ImportError:
+    except Exception:      # torch missing or its native deps broken: skip cleanly
         return None
     torch.manual_seed(seed)
     ev = d.events
