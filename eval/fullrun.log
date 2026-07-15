@@ -1,0 +1,44 @@
+gen: 22s, 386655 events, fraud 0.0059 true / 0.0055 reported
+{'account_takeover': 265, 'bust_out': 185, 'card_testing': 359, 'counterfeit_pos': 213, 'cpp_cashout': 217, 'enumeration_attack': 242, 'first_party': 179, 'lost_stolen_pos': 172, 'slow_stolen_card': 118, 'stolen_card_cnp': 318}
+/home/user/fraudgen/.venv/lib/python3.11/site-packages/torch/nn/modules/transformer.py:529: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/NestedTensorImpl.cpp:177.)
+  output = torch._nested_tensor_from_mask(
+validate+transformer: 178s
+exported to data/default_v3
+
+=== headline ===
+in band: 30 / 30 | leaks: [] | max prec: 0.166
+max tree AUC: 0.818 | worst cat: {'feature': 'ip=8', 'support': 355, 'precision': 0.19154929577464788}
+first_party AUC: 0.561
+within-set corr max: 0.0
+maturity: {'train_fraud_reported_by_end': 0.877, 'test_fraud_reported_by_end': 0.675, 'auc_reported_vs_oracle_gap': 0.014}
+logistic_decision          auc=0.929 ap=0.296 r@0.5fpr=0.366 r@1pct=0.416
+gbm_lookback_8             auc=0.934 ap=0.684 r@0.5fpr=0.710 r@1pct=0.710
+gbm_lookback_64            auc=0.941 ap=0.669 r@0.5fpr=0.707 r@1pct=0.707
+gbm_oracle_labels          auc=0.956 ap=0.752 r@0.5fpr=0.745 r@1pct=0.740
+transformer_lookback_8     auc=0.954 ap=0.550 r@0.5fpr=0.599 r@1pct=0.610
+transformer_lookback_32    auc=0.942 ap=0.523 r@0.5fpr=0.574 r@1pct=0.592
+novel: {'novel_recall': {'slow_stolen_card': 0.0}, 'known_mean_recall': 0.9290259740259741}
+
+=== provenance recall @1pct budget ===
+logistic_decision          {'geo_velocity': 0.37, 'long_baseline': 0.55, 'none': 0.0, 'novel_pattern': 0.43, 'point_anomaly': 0.47, 'ramp_trajectory': 0.03, 'relational_cpp': 0.75, 'velocity': 0.68}
+gbm_lookback_8             {'geo_velocity': 0.94, 'long_baseline': 1.0, 'none': 0.0, 'novel_pattern': 0.0, 'point_anomaly': 0.97, 'ramp_trajectory': 0.61, 'relational_cpp': 1.0, 'velocity': 0.99}
+gbm_lookback_64            {'geo_velocity': 0.94, 'long_baseline': 1.0, 'none': 0.0, 'novel_pattern': 0.0, 'point_anomaly': 0.97, 'ramp_trajectory': 0.57, 'relational_cpp': 1.0, 'velocity': 1.0}
+gbm_oracle_labels          {'geo_velocity': 1.0, 'long_baseline': 1.0, 'none': 0.0, 'novel_pattern': 0.01, 'point_anomaly': 0.99, 'ramp_trajectory': 0.73, 'relational_cpp': 1.0, 'velocity': 0.99}
+transformer_lookback_8     {'geo_velocity': 0.87, 'long_baseline': 0.97, 'none': 0.0, 'novel_pattern': 0.15, 'point_anomaly': 0.73, 'ramp_trajectory': 0.02, 'relational_cpp': 1.0, 'velocity': 0.95}
+transformer_lookback_32    {'geo_velocity': 0.94, 'long_baseline': 0.9, 'none': 0.0, 'novel_pattern': 0.07, 'point_anomaly': 0.66, 'ramp_trajectory': 0.0, 'relational_cpp': 1.0, 'velocity': 0.95}
+
+=== out-of-band concepts ===
+
+=== defining fire rates ===
+card_testing         {'rapid_fire': 0.58, 'micro_amount': 0.9, 'card_not_present': 1.0, 'cvv_failure': 0.61}
+enumeration_attack   {'rapid_fire': 0.74, 'card_not_present': 1.0, 'cvv_failure': 0.85, 'gift_card_mcc': 0.65, 'crypto_mcc': 0.35}
+stolen_card_cnp      {'card_not_present': 1.0, 'amount_z_extreme': 0.4, 'fenceable_mcc': 0.11, 'gift_card_mcc': 0.11, 'avs_mismatch': 0.46, 'unusual_country': 0.19}
+account_takeover     {'new_device': 0.24, 'new_ip': 0.22, 'unusual_country': 0.07, 'amount_z_extreme': 0.1, 'three_ds_failed': 0.19}
+counterfeit_pos      {'magstripe_fallback': 1.0, 'impossible_travel': 0.45, 'foreign_country': 1.0}
+lost_stolen_pos      {'atm_withdrawal': 1.0, 'night_local': 0.98, 'velocity_spike': 0.06}
+cpp_cashout          {'magstripe_fallback': 1.0, 'foreign_country': 1.0, 'amount_z_extreme': 0.16}
+bust_out             {'spend_ramp': 0.58, 'velocity_spike': 0.17, 'amount_z_extreme': 0.02, 'fenceable_mcc': 0.67}
+slow_stolen_card     {'card_not_present': 1.0, 'fenceable_mcc': 0.09, 'new_merchant': 0.85, 'unusual_country': 0.05}
+
+=== decodability (lowest 6) ===
+{'gift_card_mcc': 0.64, 'fenceable_mcc': 0.68, 'round_amount': 0.71, 'crypto_mcc': 0.84, 'on_holiday': 0.86, 'spend_ramp': 0.94}

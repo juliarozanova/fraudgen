@@ -1,0 +1,657 @@
+{
+ "n_events": 386655,
+ "n_customers": 1200,
+ "fraud_rate_true": 0.005865694223532607,
+ "fraud_rate_reported": 0.0055243046126391745,
+ "cutoff_day": 270.0,
+ "n_train": 284274,
+ "n_test": 102381,
+ "typology_counts": {
+  "card_testing": 359,
+  "stolen_card_cnp": 318,
+  "account_takeover": 265,
+  "enumeration_attack": 242,
+  "cpp_cashout": 217,
+  "counterfeit_pos": 213,
+  "bust_out": 185,
+  "first_party": 179,
+  "lost_stolen_pos": 172,
+  "slow_stolen_card": 118
+ },
+ "concept_band": {
+  "card_not_present": {
+   "corr": 0.040074994943256975,
+   "abs_corr": 0.040074994943256975,
+   "lo": 0.0,
+   "hi": 0.06,
+   "in_band": true,
+   "prevalence": 0.4016448772161229,
+   "precision": 0.009600896341227834,
+   "lift": 1.636787731400991,
+   "leak": false
+  },
+  "magstripe_fallback": {
+   "corr": 0.17201905674299645,
+   "abs_corr": 0.17201905674299645,
+   "lo": 0.03,
+   "hi": 0.2,
+   "in_band": true,
+   "prevalence": 0.006713995680904165,
+   "precision": 0.16563944530046226,
+   "lift": 28.238677126388993,
+   "leak": false
+  },
+  "atm_withdrawal": {
+   "corr": 0.01650383631902795,
+   "abs_corr": 0.01650383631902795,
+   "lo": 0.0,
+   "hi": 0.06,
+   "in_band": true,
+   "prevalence": 0.036740763729940125,
+   "precision": 0.012318738561171336,
+   "lift": 2.1001330945192693,
+   "leak": false
+  },
+  "micro_amount": {
+   "corr": 0.09800934222196707,
+   "abs_corr": 0.09800934222196707,
+   "lo": 0.01,
+   "hi": 0.1,
+   "in_band": true,
+   "prevalence": 0.03171043953912402,
+   "precision": 0.04722290188402251,
+   "lift": 8.050692737198732,
+   "leak": false
+  },
+  "round_amount": {
+   "corr": -0.008905939372600712,
+   "abs_corr": 0.008905939372600712,
+   "lo": 0.0,
+   "hi": 0.05,
+   "in_band": true,
+   "prevalence": 0.12218644528067657,
+   "precision": 0.004042841419016172,
+   "lift": 0.6892349421824064,
+   "leak": false
+  },
+  "amount_gt_500": {
+   "corr": 0.09231458259368264,
+   "abs_corr": 0.09231458259368264,
+   "lo": 0.02,
+   "hi": 0.12,
+   "in_band": true,
+   "prevalence": 0.014974589750552818,
+   "precision": 0.06303972366148532,
+   "lift": 10.747188867871078,
+   "leak": false
+  },
+  "fenceable_mcc": {
+   "corr": -0.0009778388357452982,
+   "abs_corr": 0.0009778388357452982,
+   "lo": 0.0,
+   "hi": 0.1,
+   "in_band": true,
+   "prevalence": 0.15138818843672008,
+   "precision": 0.005688904074485351,
+   "lift": 0.9698603196296884,
+   "leak": false
+  },
+  "gift_card_mcc": {
+   "corr": 0.027867635087569415,
+   "abs_corr": 0.027867635087569415,
+   "lo": 0.01,
+   "hi": 0.1,
+   "in_band": true,
+   "prevalence": 0.06385537494665787,
+   "precision": 0.014013770757391656,
+   "lift": 2.389106936595798,
+   "leak": false
+  },
+  "crypto_mcc": {
+   "corr": 0.003797573862761513,
+   "abs_corr": 0.003797573862761513,
+   "lo": 0.0,
+   "hi": 0.09,
+   "in_band": true,
+   "prevalence": 0.06052165367058489,
+   "precision": 0.007008247510790137,
+   "lift": 1.1947856883970724,
+   "leak": false
+  },
+  "foreign_country": {
+   "corr": 0.07359823491659746,
+   "abs_corr": 0.07359823491659746,
+   "lo": 0.01,
+   "hi": 0.1,
+   "in_band": true,
+   "prevalence": 0.18689529425456802,
+   "precision": 0.017588287390678622,
+   "lift": 2.9985005560153626,
+   "leak": false
+  },
+  "night_local": {
+   "corr": 0.08482329224822437,
+   "abs_corr": 0.08482329224822437,
+   "lo": 0.0,
+   "hi": 0.1,
+   "in_band": true,
+   "prevalence": 0.047704025552495116,
+   "precision": 0.03480618053673082,
+   "lift": 5.933855262535121,
+   "leak": false
+  },
+  "is_declined": {
+   "corr": 0.054642096004512246,
+   "abs_corr": 0.054642096004512246,
+   "lo": 0.01,
+   "hi": 0.12,
+   "in_band": true,
+   "prevalence": 0.02761376420840284,
+   "precision": 0.03062658050014049,
+   "lift": 5.221305327725671,
+   "leak": false
+  },
+  "do_not_honor": {
+   "corr": 0.010388345004894677,
+   "abs_corr": 0.010388345004894677,
+   "lo": 0.0,
+   "hi": 0.1,
+   "in_band": true,
+   "prevalence": 0.003907876530757393,
+   "precision": 0.018530774321641297,
+   "lift": 3.159178370958649,
+   "leak": false
+  },
+  "cvv_failure": {
+   "corr": 0.16613106157424962,
+   "abs_corr": 0.16613106157424962,
+   "lo": 0.04,
+   "hi": 0.2,
+   "in_band": true,
+   "prevalence": 0.007037281297280522,
+   "precision": 0.1565600882028666,
+   "lift": 26.690802867759867,
+   "leak": false
+  },
+  "avs_mismatch": {
+   "corr": 0.05514829519293586,
+   "abs_corr": 0.05514829519293586,
+   "lo": 0.02,
+   "hi": 0.14,
+   "in_band": true,
+   "prevalence": 0.010521007099352135,
+   "precision": 0.04670599803343166,
+   "lift": 7.962569519231269,
+   "leak": false
+  },
+  "three_ds_failed": {
+   "corr": 0.04127694146228564,
+   "abs_corr": 0.04127694146228564,
+   "lo": 0.02,
+   "hi": 0.14,
+   "in_band": true,
+   "prevalence": 0.006126909001564702,
+   "precision": 0.046010975094976786,
+   "lift": 7.844080059677358,
+   "leak": false
+  },
+  "pin_verified": {
+   "corr": -0.03314867167321014,
+   "abs_corr": 0.03314867167321014,
+   "lo": 0.0,
+   "hi": 0.05,
+   "in_band": true,
+   "prevalence": 0.3402697495183044,
+   "precision": 0.002341012563940806,
+   "lift": 0.3991023866448555,
+   "leak": false
+  },
+  "short_burst": {
+   "corr": 0.09104880493210366,
+   "abs_corr": 0.09104880493210366,
+   "lo": 0.01,
+   "hi": 0.1,
+   "in_band": true,
+   "prevalence": 0.014405607065730432,
+   "precision": 0.06337522441651705,
+   "lift": 10.80438597741111,
+   "leak": false
+  },
+  "rapid_fire": {
+   "corr": 0.14317983969880269,
+   "abs_corr": 0.14317983969880269,
+   "lo": 0.05,
+   "hi": 0.25,
+   "in_band": true,
+   "prevalence": 0.007776958787549624,
+   "precision": 0.12936481543066178,
+   "lift": 22.054476503678362,
+   "leak": false
+  },
+  "new_country": {
+   "corr": 0.03670341032231947,
+   "abs_corr": 0.03670341032231947,
+   "lo": 0.01,
+   "hi": 0.12,
+   "in_band": true,
+   "prevalence": 0.019322134719582055,
+   "precision": 0.02583322179092491,
+   "lift": 4.404120093284863,
+   "leak": false
+  },
+  "new_device": {
+   "corr": 0.03066959323108428,
+   "abs_corr": 0.03066959323108428,
+   "lo": 0.02,
+   "hi": 0.18,
+   "in_band": true,
+   "prevalence": 0.006434676908354993,
+   "precision": 0.034967845659163985,
+   "lift": 5.961416385954167,
+   "leak": false
+  },
+  "new_ip": {
+   "corr": 0.012879719731185058,
+   "abs_corr": 0.012879719731185058,
+   "lo": 0.01,
+   "hi": 0.18,
+   "in_band": true,
+   "prevalence": 0.015998758583233116,
+   "precision": 0.013579049466537343,
+   "lift": 2.3149944318712503,
+   "leak": false
+  },
+  "velocity_spike": {
+   "corr": 0.056164187597568624,
+   "abs_corr": 0.056164187597568624,
+   "lo": 0.02,
+   "hi": 0.15,
+   "in_band": true,
+   "prevalence": 0.030893173500924596,
+   "precision": 0.02988698200083717,
+   "lift": 5.095216501558067,
+   "leak": false
+  },
+  "impossible_travel": {
+   "corr": 0.04085385452432917,
+   "abs_corr": 0.04085385452432917,
+   "lo": 0.03,
+   "hi": 0.18,
+   "in_band": true,
+   "prevalence": 0.005627756009879609,
+   "precision": 0.04733455882352941,
+   "lift": 8.06972832535792,
+   "leak": false
+  },
+  "new_merchant": {
+   "corr": 0.08899386109873911,
+   "abs_corr": 0.08899386109873911,
+   "lo": 0.01,
+   "hi": 0.1,
+   "in_band": true,
+   "prevalence": 0.17670533162638527,
+   "precision": 0.02053451203091154,
+   "lift": 3.500781194582055,
+   "leak": false
+  },
+  "spend_ramp": {
+   "corr": 0.09763532952491676,
+   "abs_corr": 0.09763532952491676,
+   "lo": 0.01,
+   "hi": 0.12,
+   "in_band": true,
+   "prevalence": 0.007249356661623411,
+   "precision": 0.09311452015697468,
+   "lift": 15.874424511153016,
+   "leak": false
+  },
+  "unusual_country": {
+   "corr": 0.0356159155691473,
+   "abs_corr": 0.0356159155691473,
+   "lo": 0.02,
+   "hi": 0.14,
+   "in_band": true,
+   "prevalence": 0.01806002767324876,
+   "precision": 0.0259200916511528,
+   "lift": 4.418929910659826,
+   "leak": false
+  },
+  "on_holiday": {
+   "corr": -0.009648545357301953,
+   "abs_corr": 0.009648545357301953,
+   "lo": 0.0,
+   "hi": 0.05,
+   "in_band": true,
+   "prevalence": 0.017224657640532257,
+   "precision": 0.0003003003003003003,
+   "lift": 0.05119603730714842,
+   "leak": false
+  },
+  "account_young": {
+   "corr": 0.003727329747892398,
+   "abs_corr": 0.003727329747892398,
+   "lo": 0.0,
+   "hi": 0.06,
+   "in_band": true,
+   "prevalence": 0.05064721780398546,
+   "precision": 0.0070979931573303375,
+   "lift": 1.2100857778869318,
+   "leak": false
+  },
+  "amount_z_extreme": {
+   "corr": 0.07354671259055429,
+   "abs_corr": 0.07354671259055429,
+   "lo": 0.02,
+   "hi": 0.14,
+   "in_band": true,
+   "prevalence": 0.008454565439474466,
+   "precision": 0.0666870602630774,
+   "lift": 11.368997039691441,
+   "leak": false
+  }
+ },
+ "n_in_band": 30,
+ "n_concepts": 30,
+ "max_concept_precision": 0.16563944530046226,
+ "concept_leaks": [],
+ "defining_fire_rate": {
+  "card_testing": {
+   "rapid_fire": 0.5793871866295265,
+   "micro_amount": 0.8997214484679665,
+   "card_not_present": 1.0,
+   "cvv_failure": 0.6128133704735376
+  },
+  "enumeration_attack": {
+   "rapid_fire": 0.743801652892562,
+   "card_not_present": 1.0,
+   "cvv_failure": 0.8471074380165289,
+   "gift_card_mcc": 0.6528925619834711,
+   "crypto_mcc": 0.34710743801652894
+  },
+  "stolen_card_cnp": {
+   "card_not_present": 1.0,
+   "amount_z_extreme": 0.39622641509433965,
+   "fenceable_mcc": 0.11320754716981132,
+   "gift_card_mcc": 0.1069182389937107,
+   "avs_mismatch": 0.4559748427672956,
+   "unusual_country": 0.1918238993710692
+  },
+  "account_takeover": {
+   "new_device": 0.24150943396226415,
+   "new_ip": 0.21509433962264152,
+   "unusual_country": 0.07169811320754717,
+   "amount_z_extreme": 0.1018867924528302,
+   "three_ds_failed": 0.18867924528301888
+  },
+  "counterfeit_pos": {
+   "magstripe_fallback": 1.0,
+   "impossible_travel": 0.4460093896713615,
+   "foreign_country": 1.0
+  },
+  "lost_stolen_pos": {
+   "atm_withdrawal": 1.0,
+   "night_local": 0.9767441860465116,
+   "velocity_spike": 0.05813953488372093
+  },
+  "cpp_cashout": {
+   "magstripe_fallback": 1.0,
+   "foreign_country": 1.0,
+   "amount_z_extreme": 0.15668202764976957
+  },
+  "bust_out": {
+   "spend_ramp": 0.5837837837837838,
+   "velocity_spike": 0.16756756756756758,
+   "amount_z_extreme": 0.021621621621621623,
+   "fenceable_mcc": 0.6702702702702703
+  },
+  "slow_stolen_card": {
+   "card_not_present": 1.0,
+   "fenceable_mcc": 0.09322033898305085,
+   "new_merchant": 0.847457627118644,
+   "unusual_country": 0.05084745762711865
+  }
+ },
+ "leakage_tree_auc": {
+  "log_amount": 0.7707386325734723,
+  "log_dt": 0.627755826644564,
+  "hour": 0.6720896492066665,
+  "channel": 0.6938886315694999,
+  "entry": 0.7525892851487692,
+  "mcc": 0.571240160565502,
+  "country": 0.5253775037150346,
+  "device": 0.7837605179581006,
+  "ip": 0.8176497869489793,
+  "cvv": 0.6895536473642088,
+  "avs": 0.6716176609115019,
+  "tds": 0.6810726346377473,
+  "pin": 0.5959544226195377,
+  "decline": 0.5617216468434907,
+  "foreign": 0.6623802796649239,
+  "account_age": 0.5184705646758323,
+  "txn_index": 0.5983714557585766,
+  "merchant_first_gap": 0.5038580703812925,
+  "merchant_cnt": 0.7425768102868221
+ },
+ "max_leakage_tree_auc": 0.8176497869489793,
+ "category_precision_worst": {
+  "feature": "ip=8",
+  "support": 355,
+  "precision": 0.19154929577464788
+ },
+ "max_category_precision": 0.19154929577464788,
+ "baselines": {
+  "logistic_decision": {
+   "auc": 0.9286532364362996,
+   "ap": 0.2962427301246051,
+   "recall_at_0.5pct_fpr": 0.36575342465753424,
+   "recall_at_budget": 0.41643835616438357,
+   "typology_recall": {
+    "account_takeover": 0.5533980582524272,
+    "bust_out": 0.03333333333333333,
+    "card_testing": 0.6144578313253012,
+    "counterfeit_pos": 0.6933333333333334,
+    "cpp_cashout": 0.75,
+    "enumeration_attack": 0.7619047619047619,
+    "first_party": 0.0,
+    "lost_stolen_pos": 0.0,
+    "slow_stolen_card": 0.4322033898305085,
+    "stolen_card_cnp": 0.4675324675324675
+   },
+   "provenance_recall": {
+    "geo_velocity": 0.36879432624113473,
+    "long_baseline": 0.5533980582524272,
+    "none": 0.0,
+    "novel_pattern": 0.4322033898305085,
+    "point_anomaly": 0.4675324675324675,
+    "ramp_trajectory": 0.03333333333333333,
+    "relational_cpp": 0.75,
+    "velocity": 0.678082191780822
+   }
+  },
+  "gbm_lookback_8": {
+   "auc": 0.934008566512091,
+   "ap": 0.6842136920238204,
+   "recall_at_0.5pct_fpr": 0.7095890410958904,
+   "recall_at_budget": 0.7095890410958904,
+   "typology_recall": {
+    "account_takeover": 1.0,
+    "bust_out": 0.6111111111111112,
+    "card_testing": 0.9759036144578314,
+    "counterfeit_pos": 0.9466666666666667,
+    "cpp_cashout": 1.0,
+    "enumeration_attack": 1.0,
+    "first_party": 0.0,
+    "lost_stolen_pos": 0.9393939393939394,
+    "slow_stolen_card": 0.0,
+    "stolen_card_cnp": 0.974025974025974
+   },
+   "provenance_recall": {
+    "geo_velocity": 0.9432624113475178,
+    "long_baseline": 1.0,
+    "none": 0.0,
+    "novel_pattern": 0.0,
+    "point_anomaly": 0.974025974025974,
+    "ramp_trajectory": 0.6111111111111112,
+    "relational_cpp": 1.0,
+    "velocity": 0.9863013698630136
+   }
+  },
+  "gbm_lookback_64": {
+   "auc": 0.9414026881932718,
+   "ap": 0.6690808458193095,
+   "recall_at_0.5pct_fpr": 0.7068493150684931,
+   "recall_at_budget": 0.7068493150684931,
+   "typology_recall": {
+    "account_takeover": 1.0,
+    "bust_out": 0.5666666666666667,
+    "card_testing": 1.0,
+    "counterfeit_pos": 0.9066666666666666,
+    "cpp_cashout": 1.0,
+    "enumeration_attack": 1.0,
+    "first_party": 0.0,
+    "lost_stolen_pos": 0.9848484848484849,
+    "slow_stolen_card": 0.0,
+    "stolen_card_cnp": 0.974025974025974
+   },
+   "provenance_recall": {
+    "geo_velocity": 0.9432624113475178,
+    "long_baseline": 1.0,
+    "none": 0.0,
+    "novel_pattern": 0.0,
+    "point_anomaly": 0.974025974025974,
+    "ramp_trajectory": 0.5666666666666667,
+    "relational_cpp": 1.0,
+    "velocity": 1.0
+   }
+  },
+  "gbm_oracle_labels": {
+   "auc": 0.9558192057352292,
+   "ap": 0.7516717206072108,
+   "recall_at_0.5pct_fpr": 0.7452054794520548,
+   "recall_at_budget": 0.7397260273972602,
+   "typology_recall": {
+    "account_takeover": 1.0,
+    "bust_out": 0.7333333333333333,
+    "card_testing": 0.9879518072289156,
+    "counterfeit_pos": 1.0,
+    "cpp_cashout": 1.0,
+    "enumeration_attack": 1.0,
+    "first_party": 0.0,
+    "lost_stolen_pos": 1.0,
+    "slow_stolen_card": 0.00847457627118644,
+    "stolen_card_cnp": 0.987012987012987
+   },
+   "provenance_recall": {
+    "geo_velocity": 1.0,
+    "long_baseline": 1.0,
+    "none": 0.0,
+    "novel_pattern": 0.00847457627118644,
+    "point_anomaly": 0.987012987012987,
+    "ramp_trajectory": 0.7333333333333333,
+    "relational_cpp": 1.0,
+    "velocity": 0.9931506849315068
+   }
+  },
+  "transformer_lookback_8": {
+   "auc": 0.953594766837863,
+   "ap": 0.5496939720603446,
+   "recall_at_0.5pct_fpr": 0.5986301369863014,
+   "recall_at_budget": 0.6095890410958904,
+   "typology_recall": {
+    "account_takeover": 0.970873786407767,
+    "bust_out": 0.022222222222222223,
+    "card_testing": 0.9518072289156626,
+    "counterfeit_pos": 1.0,
+    "cpp_cashout": 1.0,
+    "enumeration_attack": 0.9523809523809523,
+    "first_party": 0.0,
+    "lost_stolen_pos": 0.7121212121212122,
+    "slow_stolen_card": 0.15254237288135594,
+    "stolen_card_cnp": 0.7272727272727273
+   },
+   "provenance_recall": {
+    "geo_velocity": 0.8652482269503546,
+    "long_baseline": 0.970873786407767,
+    "none": 0.0,
+    "novel_pattern": 0.15254237288135594,
+    "point_anomaly": 0.7272727272727273,
+    "ramp_trajectory": 0.022222222222222223,
+    "relational_cpp": 1.0,
+    "velocity": 0.952054794520548
+   }
+  },
+  "transformer_lookback_32": {
+   "auc": 0.9421589219519972,
+   "ap": 0.5226816237068798,
+   "recall_at_0.5pct_fpr": 0.5739726027397261,
+   "recall_at_budget": 0.5917808219178082,
+   "typology_recall": {
+    "account_takeover": 0.9029126213592233,
+    "bust_out": 0.0,
+    "card_testing": 0.9518072289156626,
+    "counterfeit_pos": 1.0,
+    "cpp_cashout": 1.0,
+    "enumeration_attack": 0.9523809523809523,
+    "first_party": 0.0,
+    "lost_stolen_pos": 0.8787878787878788,
+    "slow_stolen_card": 0.06779661016949153,
+    "stolen_card_cnp": 0.6623376623376623
+   },
+   "provenance_recall": {
+    "geo_velocity": 0.9432624113475178,
+    "long_baseline": 0.9029126213592233,
+    "none": 0.0,
+    "novel_pattern": 0.06779661016949153,
+    "point_anomaly": 0.6623376623376623,
+    "ramp_trajectory": 0.0,
+    "relational_cpp": 1.0,
+    "velocity": 0.952054794520548
+   }
+  }
+ },
+ "label_maturity": {
+  "train_fraud_reported_by_end": 0.8771131339401821,
+  "test_fraud_reported_by_end": 0.6753424657534246,
+  "auc_reported_vs_oracle_gap": 0.014416517541957385
+ },
+ "first_party_vs_legit_auc": 0.5608689660104862,
+ "novel_gap": {
+  "novel_recall": {
+   "slow_stolen_card": 0.0
+  },
+  "known_mean_recall": 0.9290259740259741
+ },
+ "max_within_set_corr": 5.147238971046005e-17,
+ "concept_decodability": {
+  "card_not_present": 1.0,
+  "magstripe_fallback": 1.0,
+  "atm_withdrawal": 1.0,
+  "micro_amount": 0.9999972194405594,
+  "round_amount": 0.7089593989769821,
+  "amount_gt_500": 0.9998932726479314,
+  "fenceable_mcc": 0.6798519197484927,
+  "gift_card_mcc": 0.6435169838466244,
+  "crypto_mcc": 0.8444742317638125,
+  "foreign_country": 1.0,
+  "night_local": 0.9999733239756406,
+  "is_declined": 1.0,
+  "do_not_honor": 0.9992797074176846,
+  "cvv_failure": 1.0,
+  "avs_mismatch": 1.0,
+  "three_ds_failed": 1.0,
+  "pin_verified": 1.0,
+  "short_burst": 1.0,
+  "rapid_fire": 1.0,
+  "new_country": 0.998895187907474,
+  "new_device": 0.999973575893084,
+  "new_ip": 0.998592026305496,
+  "velocity_spike": 0.9993612503429422,
+  "impossible_travel": 0.9991810906383771,
+  "new_merchant": 0.9904958768082601,
+  "spend_ramp": 0.9403579497470027,
+  "unusual_country": 0.9983006480293389,
+  "on_holiday": 0.8555976658680122,
+  "account_young": 0.9989015353261991,
+  "amount_z_extreme": 0.9939441253863648
+ }
+}
